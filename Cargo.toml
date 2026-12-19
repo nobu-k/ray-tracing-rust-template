@@ -1,0 +1,14 @@
+[package]
+name = "raytracer"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Rust starter template for the book Ray Tracing in One Weekend"
+publish = false
+
+[dependencies]
+
+# Optimize ordinary `cargo run` and `cargo test` builds too. An unoptimized ray
+# tracer is painfully slow, and this way you never have to remember `--release`.
+[profile.dev]
+opt-level = 3
