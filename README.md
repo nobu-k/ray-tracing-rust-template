@@ -5,19 +5,17 @@ Rust instead of C++.
 
 Vectors, operators, random numbers, image files, the scenes and the types that
 connect everything are already written. The ray tracing is not: those functions are
-left blank for you to fill in as you read. The only dependency is
-[rand](https://docs.rs/rand), for random numbers.
+left blank for you to fill in as you read. The only dependencies
+are [rand](https://docs.rs/rand), for random numbers, and [png](https://docs.rs/png),
+for writing images.
 
 ## Getting started
 
 You need [Rust](https://rustup.rs) 1.85 or later.
 
 ```sh
-cargo run    # writes the book's first image to images/main.ppm
+cargo run    # writes the book's first image to images/main.png
 ```
-
-If your image viewer does not open PPM files, try GIMP, an online PPM viewer, or an
-editor extension. With ffmpeg, `ffmpeg -i images/main.ppm main.png` converts them.
 
 ## How to work with it
 
@@ -28,7 +26,7 @@ editor extension. With ffmpeg, `ffmpeg -i images/main.ppm main.png` converts the
    that is not finished. To check a single chapter, use for example
    `cargo test --test ch05_sphere`.
 4. Render the chapter's scene, for example with `cargo run --example ch05_sphere`, and
-   compare `images/ch05_sphere.ppm` to the book.
+   compare `images/ch05_sphere.png` to the book.
 
 To see what is left to do:
 
@@ -75,7 +73,7 @@ reach the end of the chapter. In chapters 9 to 13, test names start with their s
 
 | Book | Provided in |
 |------|-------------|
-| §2 PPM output, progress indicator | `image.rs`, `Camera::render` |
+| §2 image output (as PNG instead of PPM), progress indicator | `image.rs`, `Camera::render` |
 | §3 `vec3`, `color`, `write_color` | `vec3.rs`, `color.rs` |
 | §4.1 `ray` | `ray.rs` |
 | §6.3, §6.5 `hittable`, `hit_record`, `hittable_list` (the types) | `hittable.rs` |

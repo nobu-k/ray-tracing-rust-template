@@ -11,5 +11,5 @@ fn main() -> io::Result<()> {
 
     let camera = Camera::new(CameraConfig::default());
 
-    camera.render(&sphere).save("images/ch05_sphere.ppm")
+    camera.render(&sphere).save("images/ch05_sphere.png")
 }

@@ -61,5 +61,5 @@ fn main() -> io::Result<()> {
         focus_dist: 10.0,
     });
 
-    camera.render(&world).save("images/ch14_final_scene.ppm")
+    camera.render(&world).save("images/ch14_final_scene.png")
 }

@@ -1,7 +1,7 @@
 //! Your playground. Run it with `cargo run`.
 //!
 //! It starts out as the book's first image (§2.2), which needs none of the
-//! exercises. If you can open `images/main.ppm` and see a colorful gradient, your
+//! exercises. If you can open `images/main.png` and see a colorful gradient, your
 //! setup works. The scenes for the other chapters are in `examples/`.
 
 use std::io;
@@ -19,5 +19,5 @@ fn main() -> io::Result<()> {
         }
     }
 
-    image.save("images/main.ppm")
+    image.save("images/main.png")
 }

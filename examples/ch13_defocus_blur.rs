@@ -30,5 +30,5 @@ fn main() -> io::Result<()> {
         ..Default::default()
     });
 
-    camera.render(&world).save("images/ch13_defocus_blur.ppm")
+    camera.render(&world).save("images/ch13_defocus_blur.png")
 }

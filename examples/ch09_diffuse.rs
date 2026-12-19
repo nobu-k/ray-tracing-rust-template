@@ -18,5 +18,5 @@ fn main() -> io::Result<()> {
         ..Default::default()
     });
 
-    camera.render(&world).save("images/ch09_diffuse.ppm")
+    camera.render(&world).save("images/ch09_diffuse.png")
 }

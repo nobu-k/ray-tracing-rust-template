@@ -1,4 +1,7 @@
-//! PROVIDED — storing pixels and writing them to a PPM file (book §2).
+//! PROVIDED — storing pixels and writing them to a PNG file (book §2).
+//!
+//! The book writes PPM files, which are simpler to produce. PNG files are smaller, and
+//! every image viewer can open them.
 
 use std::fs::{self, File};
 use std::io::{self, BufWriter, Write};
@@ -45,26 +48,29 @@ impl Image {
         self.pixels[index] = color;
     }
 
-    /// Writes the image to a `.ppm` file, creating missing folders along the way.
+    /// Writes the image to a `.png` file, creating missing folders along the way.
     pub fn save(&self, path: impl AsRef<Path>) -> io::Result<()> {
         let path = path.as_ref();
         if let Some(folder) = path.parent() {
             fs::create_dir_all(folder)?;
         }
         let mut out = BufWriter::new(File::create(path)?);
-        self.write_ppm(&mut out)?;
+        self.write_png(&mut out)?;
         out.flush()?;
         eprintln!("Saved {}", path.display());
         Ok(())
     }
 
-    /// Writes the image in the plain-text PPM format.
-    pub fn write_ppm(&self, out: &mut impl Write) -> io::Result<()> {
-        writeln!(out, "P3\n{} {}\n255", self.width, self.height)?;
-        for &pixel in &self.pixels {
-            let [r, g, b] = to_rgb8(pixel);
-            writeln!(out, "{r} {g} {b}")?;
-        }
+    /// Writes the image in the PNG format, with 8 bits per color component.
+    pub fn write_png(&self, out: impl Write) -> io::Result<()> {
+        let bytes: Vec<u8> = self.pixels.iter().copied().flat_map(to_rgb8).collect();
+
+        let mut encoder = png::Encoder::new(out, self.width, self.height);
+        encoder.set_color(png::ColorType::Rgb);
+        encoder.set_depth(png::BitDepth::Eight);
+        let mut writer = encoder.write_header()?;
+        writer.write_image_data(&bytes)?;
+        writer.finish()?;
         Ok(())
     }
 
@@ -81,20 +87,27 @@ impl Image {
 
 #[cfg(test)]
 mod tests {
+    use std::io::Cursor;
+
     use super::*;
 
     #[test]
-    fn ppm_lists_pixels_row_by_row_from_the_top_left() {
-        // Pure black and white, because they look the same before and after gamma.
-        let mut image = Image::new(2, 2);
-        image.set(1, 0, Color::new(1.0, 1.0, 1.0));
+    fn png_stores_pixels_row_by_row_from_the_top_left() {
+        // Only full or no intensity, because gamma correction does not change those.
+        let mut image = Image::new(3, 2);
+        image.set(2, 0, Color::new(1.0, 1.0, 1.0));
         image.set(0, 1, Color::new(0.0, 0.0, 1.0));
 
-        let mut out = Vec::new();
-        image.write_ppm(&mut out).unwrap();
-        assert_eq!(
-            String::from_utf8(out).unwrap(),
-            "P3\n2 2\n255\n0 0 0\n255 255 255\n0 0 255\n0 0 0\n"
-        );
+        let mut file = Vec::new();
+        image.write_png(&mut file).unwrap();
+
+        let mut reader = png::Decoder::new(Cursor::new(file)).read_info().unwrap();
+        let mut bytes = vec![0; reader.output_buffer_size().unwrap()];
+        let info = reader.next_frame(&mut bytes).unwrap();
+        assert_eq!((info.width, info.height), (3, 2));
+        assert_eq!(info.color_type, png::ColorType::Rgb);
+        let top = [0, 0, 0, 0, 0, 0, 255, 255, 255];
+        let bottom = [0, 0, 255, 0, 0, 0, 0, 0, 0];
+        assert_eq!(bytes, [top, bottom].concat());
     }
 }

@@ -13,5 +13,5 @@ fn main() -> io::Result<()> {
 
     let camera = Camera::new(CameraConfig::default());
 
-    camera.render(&world).save("images/ch06_world.ppm")
+    camera.render(&world).save("images/ch06_world.png")
 }

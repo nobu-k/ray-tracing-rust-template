@@ -16,5 +16,5 @@ fn main() -> io::Result<()> {
         ..Default::default()
     });
 
-    camera.render(&world).save("images/ch08_antialiasing.ppm")
+    camera.render(&world).save("images/ch08_antialiasing.png")
 }

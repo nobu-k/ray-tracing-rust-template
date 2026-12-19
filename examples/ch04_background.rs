@@ -9,5 +9,5 @@ fn main() -> io::Result<()> {
 
     camera
         .render(&EmptyWorld)
-        .save("images/ch04_background.ppm")
+        .save("images/ch04_background.png")
 }

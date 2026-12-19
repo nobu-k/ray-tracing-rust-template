@@ -30,5 +30,5 @@ fn main() -> io::Result<()> {
         ..Default::default()
     });
 
-    camera.render(&world).save("images/ch12_camera.ppm")
+    camera.render(&world).save("images/ch12_camera.png")
 }
