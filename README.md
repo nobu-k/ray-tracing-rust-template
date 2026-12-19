@@ -5,7 +5,8 @@ Rust instead of C++.
 
 Vectors, operators, random numbers, image files, the scenes and the types that
 connect everything are already written. The ray tracing is not: those functions are
-left blank for you to fill in as you read. There are no dependencies.
+left blank for you to fill in as you read. The only dependency is
+[rand](https://docs.rs/rand), for random numbers.
 
 ## Getting started
 
